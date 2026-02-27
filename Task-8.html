@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>The Blob and File API</title>
+</head>
+<body>
+    <script>
+    const fileInput = document.getElementById("fileInput");
+    fileInput.addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        console.log("File content:");
+        console.log(e.target.result);
+      };
+      reader.onerror = function() {
+        console.error("Error reading file");
+      };
+      reader.readAsText(file);
+    });
+    </script>
+</body>
+</html>

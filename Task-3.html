@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Promise Chaining</title>
+</head>
+<body>
+    <script>
+function fetchProductIDs() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Fetched product IDs");
+      resolve([117, 136, 193]); 
+    }, 2000);
+  });
+}
+function fetchProductDetails(productId) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log(`Fetched details for product ID: ${productId}`);
+      resolve({
+        id: productId,
+        name: "Sample Product",
+        price: 99.99
+      });
+    }, 2000);
+  });
+}
+fetchProductIDs()
+  .then((ids) => {
+    const firstProductId = ids[0];
+    return fetchProductDetails(firstProductId);
+  })
+  .then((productDetails) => {
+    console.log("Product Details:", productDetails);
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });
+    </script>
+</body>
+</html>

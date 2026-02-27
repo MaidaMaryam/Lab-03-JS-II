@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSocket Sender</title>
+</head>
+<body>
+  <h2>WebSocket Message Sender</h2>
+  <input type="text" id="messageInput" placeholder="Enter your message">
+  <button id="sendBtn">Send</button>
+  <script>
+    const socket = new WebSocket("ws://localhost:8080");
+    socket.onopen = function() {
+      console.log("Connected to WebSocket server");
+    };
+    socket.onerror = function(error) {
+      console.error("WebSocket Error:", error);
+    };
+    document.getElementById("sendBtn").addEventListener("click", function() {
+      const message = document.getElementById("messageInput").value;
+
+      if (socket.readyState === WebSocket.OPEN) {
+        socket.send(message);
+        console.log("Sent:", message);
+      } else {
+        console.log("WebSocket is not connected.");
+      }
+    });
+  </script>
+</body>
+</html>

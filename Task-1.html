@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function sayHello(name, callback) {
+  setTimeout(function () {
+    const message = `Hello, ${name}!`;
+    callback(message);
+  }, 3000);
+}
+sayHello("Maida", function(greeting) {
+  console.log(greeting);
+});
+    </script>
+</body>
+</html>
